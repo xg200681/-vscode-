@@ -1,7 +1,7 @@
 {
   "name": "job-scheduling-demo",
   "displayName": "作业调度演示",
-  "description": "在 VS Code 右侧侧栏显示作业调度可视化演示",
+  "description": "在 VS Code 右侧辅助侧栏中打开本地作业调度可视化页面",
   "version": "1.0.0",
   "publisher": "local",
   "license": "MIT",
