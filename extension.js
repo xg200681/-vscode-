@@ -3,6 +3,7 @@ const http = require("http");
 
 const DEMO_URL = "http://127.0.0.1:8765/demo.html";
 const HEALTH_URL = "http://127.0.0.1:8765/__vscode_health";
+const OPEN_REQUEST_URL = "http://127.0.0.1:8765/__vscode_open_request";
 
 function activate(context) {
   const provider = {
@@ -26,6 +27,13 @@ function activate(context) {
 
   let checking = false;
   let serverAvailable = false;
+  let opening = false;
+  const openView = () => {
+    if (opening) return;
+    opening = true;
+    vscode.commands.executeCommand("workbench.view.extension.jobSchedulingDemo")
+      .then(() => { opening = false; }, () => { opening = false; });
+  };
   const checkServer = () => {
     if (checking) return;
     checking = true;
@@ -33,7 +41,7 @@ function activate(context) {
       response.resume();
       const available = response.statusCode === 204;
       if (available && !serverAvailable) {
-        vscode.commands.executeCommand("workbench.view.extension.jobSchedulingDemo");
+        openView();
       }
       serverAvailable = available;
       checking = false;
@@ -44,12 +52,23 @@ function activate(context) {
       checking = false;
     });
   };
+  const checkOpenRequest = () => {
+    const request = http.get(OPEN_REQUEST_URL, (response) => {
+      response.resume();
+      if (response.statusCode === 200) openView();
+    });
+    request.setTimeout(700, () => request.destroy());
+    request.on("error", () => {});
+  };
   const timer = setInterval(checkServer, 1200);
+  const openTimer = setInterval(checkOpenRequest, 500);
   checkServer();
+  checkOpenRequest();
 
   context.subscriptions.push(
     vscode.window.registerWebviewViewProvider("jobSchedulingDemo.view", provider),
     { dispose: () => clearInterval(timer) },
+    { dispose: () => clearInterval(openTimer) },
   );
 }
 
