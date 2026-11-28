@@ -1,7 +1,6 @@
 $ErrorActionPreference = "Stop"
 
-$project = Split-Path $PSScriptRoot -Parent
-$vsix = Join-Path $project "job-scheduling-demo.vsix"
+$vsix = Join-Path $PSScriptRoot "job-scheduling-demo.vsix"
 $code = Join-Path $env:LOCALAPPDATA "Programs\Microsoft VS Code\bin\code.cmd"
 
 Push-Location $PSScriptRoot

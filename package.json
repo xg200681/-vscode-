@@ -3,7 +3,7 @@
   "displayName": "作业调度演示",
   "description": "在 VS Code 右侧辅助侧栏中打开本地作业调度可视化页面",
   "version": "1.0.1",
-  "publisher": "local",
+  "publisher": "13522338271wc",
   "license": "MIT",
   "homepage": "https://github.com/xg200681/-vscode-#readme",
   "bugs": {
@@ -17,7 +17,8 @@
   ],
   "files": [
     "extension.js",
-    "media/**"
+    "media/**",
+    "LICENSE"
   ],
   "activationEvents": [
     "onStartupFinished",

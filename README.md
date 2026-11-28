@@ -25,7 +25,11 @@
 ./install-extension.ps1
 ```
 
-该脚本会打包扩展并安装生成的 VSIX。发布到 Visual Studio Marketplace 需要使用已注册的 publisher ID。
+该脚本会在当前扩展源码目录生成 `job-scheduling-demo.vsix` 并安装到 VS Code。
+
+## 发布
+
+仓库提供 GitHub Actions 手动发布流程。发布前，需在 Visual Studio Marketplace 的 publisher 设置中为此仓库和 `.github/workflows/publish.yml` 配置可信发布者。配置完成后，在 GitHub Actions 页面手动运行 `Publish Extension`；工作流通过 OIDC 获取发布凭据，不需要把个人访问令牌保存到仓库。
 
 ## 许可证
 
