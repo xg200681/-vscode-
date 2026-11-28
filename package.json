@@ -1,0 +1,54 @@
+{
+  "name": "job-scheduling-demo",
+  "displayName": "作业调度演示",
+  "description": "在 VS Code 右侧侧栏显示作业调度可视化演示",
+  "version": "1.0.0",
+  "publisher": "local",
+  "license": "MIT",
+  "homepage": "https://github.com/xg200681/-vscode-#readme",
+  "bugs": {
+    "url": "https://github.com/xg200681/-vscode-/issues"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Visualization"
+  ],
+  "files": [
+    "extension.js",
+    "media/**"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onView:jobSchedulingDemo.view"
+  ],
+  "main": "./extension.js",
+  "scripts": {
+    "vscode:prepublish": "node --check extension.js"
+  },
+  "contributes": {
+    "viewsContainers": {
+      "secondarySidebar": [
+        {
+          "id": "jobSchedulingDemo",
+          "title": "作业调度演示",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "jobSchedulingDemo": [
+        {
+          "id": "jobSchedulingDemo.view",
+          "name": "可视化演示",
+          "type": "webview"
+        }
+      ]
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xg200681/-vscode-.git"
+  }
+}
